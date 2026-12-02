@@ -17,12 +17,20 @@ public class GameManager : MonoBehaviour
     public TMP_Text highScoreText;
     private int highScore = 0;
 
+    public GameObject Background;
+
 
     // die Start Methode wird einmalig vor dem ersten Frame aufgerufen, in dem das Skript aktiv ist
     private void Start( )
     {
+
+        
         // InvokeRepeating ist eine Methode, die eine andere Methode (hier "Spawn") nach einer bestimmten Zeit (hier 1 Sekunde) wiederholt aufruft.
         InvokeRepeating("Spawn",1f,1f);
+
+        Vector3 pos = Background.transform.localPosition;
+        pos.x = Random.Range(-272f, 270f);
+        Background.transform.localPosition = pos;
     }
 
     // die Update Methode wird einmal pro Frame aufgerufen, solange das Skript aktiv ist

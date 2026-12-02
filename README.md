@@ -43,3 +43,7 @@ und ruft bei einem Treffer IncrementScore() auf. Destroy(gameObject, 2f) löscht
 Zeitlimit und Game Over, wenn die Zeit abläuft
 Schwierigkeitsstufen, z.B. schnelleres Erzeugen oder kürzere Lebensdauer der Ziele
 Highscore speichern
+
+
+Quellen/Urheber der Grafiken:
+__Leonard Laber__

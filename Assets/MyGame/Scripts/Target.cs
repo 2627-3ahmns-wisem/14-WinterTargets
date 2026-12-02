@@ -10,6 +10,10 @@ public class Target : MonoBehaviour
 
     public float speedY = 30f;
 
+    public AudioClip hitSound;
+
+    public GameObject hitParticles;
+
 
     // Start ist eine Methode, die aufgerufen wird bevor das erste Frame Update ausgeführt wird
     private void Start()
@@ -39,8 +43,13 @@ public class Target : MonoBehaviour
     {
         if (hit) return;
         hit = true;
+
+        Instantiate(hitParticles, transform.position, Quaternion.identity);
+
         //call the IncrementScore() method from the GameManager Script
         gameManager.IncrementScore(points);
+        AudioSource.PlayClipAtPoint(hitSound, transform.position);
+
         Destroy(gameObject);
     }
 }

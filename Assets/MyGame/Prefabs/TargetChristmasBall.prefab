@@ -145,3 +145,5 @@ MonoBehaviour:
   points: -10
   speedX: 80
   speedY: 100
+  hitSound: {fileID: 8300000, guid: edf74fd055823cc4dbde81d8d356b8c0, type: 3}
+  hitParticles: {fileID: 4396988473225671444, guid: aab99aae1e7abc54d9f6cbd6713b3d18, type: 3}

@@ -22,6 +22,7 @@ public class GameManager : MonoBehaviour
     public GameObject powerUpPrefab;
     public GameObject timePowerUpPrefab;
     public GameObject BlizzardBoostPrefab;
+    public GameObject superTargetPrefab;
     public float powerUpSpawnChance = 20f;
     public float boostTimer = 0f;
     public GameObject boostIndicator;
@@ -31,11 +32,12 @@ public class GameManager : MonoBehaviour
     public GameObject blizzardIndicator;
     public float blizzardTimer = 0f;
     public float blizzardChance = 10f;
+    public float powerUpSuperSpawnChance = 5f;
     public float normalSpawnRate = 1f;
     public float blizzardSpawnRate = 0.5f;
-    [SerializeField] private float goodTargetBoostDuration = 8f;
-    [SerializeField] private float scoreToTimeBoostDuration = 8f;
-    [SerializeField] private float blizzardBoostDuration = 8f;
+    public float goodTargetBoostDuration = 8f;
+    public float scoreToTimeBoostDuration = 8f;
+    public float blizzardBoostDuration = 8f;
     
 
 
@@ -211,6 +213,11 @@ public class GameManager : MonoBehaviour
         {
             GameObject newBlizzardBoost = Instantiate(BlizzardBoostPrefab, parentOfTargets.transform);
             newBlizzardBoost.transform.localPosition = random2DPosition;
+        }
+        if (Random.Range(0f, 100f) < powerUpSuperSpawnChance)
+        {
+            GameObject newSuperBoost = Instantiate(superTargetPrefab, parentOfTargets.transform);
+            newSuperBoost.transform.localPosition = random2DPosition;
         }
     }
 

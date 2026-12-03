@@ -147,3 +147,4 @@ MonoBehaviour:
   powerUpSound: {fileID: 8300000, guid: f020a10e830ad5842b34c6121609d673, type: 3}
   isScoreToTimeBoost: 0
   isBlizzardBoost: 0
+  isGoodTargetBoost: 1

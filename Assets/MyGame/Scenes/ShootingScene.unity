@@ -1111,7 +1111,7 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 0
-      scalar: 5
+      scalar: 11.29
       minScalar: 5
       maxCurve:
         serializedVersion: 2
@@ -16860,6 +16860,7 @@ MonoBehaviour:
   powerUpPrefab: {fileID: 4591863265193547165, guid: ce8cd0cb180ad424ead829492d84bb2f, type: 3}
   timePowerUpPrefab: {fileID: 4591863265193547165, guid: e00a82cffffc239438919dd6796492ea, type: 3}
   BlizzardBoostPrefab: {fileID: 4591863265193547165, guid: ef82f3deeef435640bc23f0a543e1dad, type: 3}
+  superTargetPrefab: {fileID: 4591863265193547165, guid: d5333d025f904234fbdcbf00afcf785a, type: 3}
   powerUpSpawnChance: 3
   boostTimer: 10
   boostIndicator: {fileID: 118692752}
@@ -16869,11 +16870,12 @@ MonoBehaviour:
   blizzardIndicator: {fileID: 1009818291}
   blizzardTimer: 5
   blizzardChance: 3
+  powerUpSuperSpawnChance: 3
   normalSpawnRate: 1
   blizzardSpawnRate: 0.5
-  goodTargetBoostDuration: 8
-  scoreToTimeBoostDuration: 8
-  blizzardBoostDuration: 8
+  goodTargetBoostDuration: 10
+  scoreToTimeBoostDuration: 10
+  blizzardBoostDuration: 5
 --- !u!4 &1945834112
 Transform:
   m_ObjectHideFlags: 0

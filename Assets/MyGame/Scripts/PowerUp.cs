@@ -8,6 +8,7 @@ public class PowerUp : MonoBehaviour
     public AudioClip powerUpSound;
     public bool isScoreToTimeBoost = false;
     public bool isBlizzardBoost = false;
+    public bool isGoodTargetBoost = false;
 
 
 
@@ -27,11 +28,13 @@ public class PowerUp : MonoBehaviour
         {
             gameManager.ActivateScoreToTimeBoost(duration);
         }
-        else if (isBlizzardBoost)
+        
+        if (isBlizzardBoost)
         {
             gameManager.ActivateBlizzardBoost(duration);
         }
-        else
+
+        if (isGoodTargetBoost)
         {
             gameManager.ActivateGoodTargetBoost(duration);
         }

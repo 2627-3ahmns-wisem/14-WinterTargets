@@ -1,19 +1,22 @@
 fileFormatVersion: 2
-guid: 217fe803ee953ee4880f9498dfcac21b
+guid: 1b705e50a4f81024fb63bc94fab6e28f
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 7000914819317763473
-    second: BoostDesign_0
+      213: 2191496255639773545
+    second: PowerUpExplained_0
   - first:
-      213: -4392028746176910617
-    second: BoostDesign_1
+      213: -1028007281573363917
+    second: PowerUpExplained_1
   - first:
-      213: -425389225747815880
-    second: BoostDesign_2
+      213: -8657429780092165769
+    second: PowerUpExplained_2
   - first:
-      213: 6482690514879099731
-    second: BoostDesign_3
+      213: 7212423326251553096
+    second: PowerUpExplained_3
+  - first:
+      213: -5270697700432028425
+    second: PowerUpExplained_4
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -109,89 +112,111 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: BoostDesign_0
+      name: PowerUpExplained_0
       rect:
         serializedVersion: 2
-        x: 13
-        y: 32
-        width: 177
-        height: 119
+        x: 491
+        y: 3351
+        width: 82
+        height: 63
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 19d043c8fee382160800000000000000
-      internalID: 7000914819317763473
+      spriteID: 961e104cb32c96e10800000000000000
+      internalID: 2191496255639773545
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BoostDesign_1
+      name: PowerUpExplained_1
       rect:
         serializedVersion: 2
-        x: 70
-        y: 36
-        width: 50
-        height: 65
+        x: 2668
+        y: 0
+        width: 4640
+        height: 5278
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 7ea22d410216c03c0800000000000000
-      internalID: -4392028746176910617
+      spriteID: 33ffd43f2d8cbb1f0800000000000000
+      internalID: -1028007281573363917
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BoostDesign_2
+      name: PowerUpExplained_2
       rect:
         serializedVersion: 2
-        x: 104
-        y: 36
-        width: 49
-        height: 65
+        x: 2514
+        y: 2336
+        width: 6
+        height: 28
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 832e504c0c6b81af0800000000000000
-      internalID: -425389225747815880
+      spriteID: 771e7b9eb71aad780800000000000000
+      internalID: -8657429780092165769
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: BoostDesign_3
+      name: PowerUpExplained_3
       rect:
         serializedVersion: 2
-        x: 138
-        y: 36
-        width: 49
-        height: 65
+        x: 2432
+        y: 1950
+        width: 9
+        height: 34
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 353b9203da427f950800000000000000
-      internalID: 6482690514879099731
+      spriteID: 84117fa5dcca71460800000000000000
+      internalID: 7212423326251553096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PowerUpExplained_4
+      rect:
+        serializedVersion: 2
+        x: 7765
+        y: 1771
+        width: 53
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fcd747ed58bad6b0800000000000000
+      internalID: -5270697700432028425
       vertices: []
       indices: 
       edges: []
@@ -200,7 +225,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 249e4ab9058c8a14eb7bc1760091fd25
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -210,10 +235,11 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      BoostDesign_0: 7000914819317763473
-      BoostDesign_1: -4392028746176910617
-      BoostDesign_2: -425389225747815880
-      BoostDesign_3: 6482690514879099731
+      PowerUpExplained_0: 2191496255639773545
+      PowerUpExplained_1: -1028007281573363917
+      PowerUpExplained_2: -8657429780092165769
+      PowerUpExplained_3: 7212423326251553096
+      PowerUpExplained_4: -5270697700432028425
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

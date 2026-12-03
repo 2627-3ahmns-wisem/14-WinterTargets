@@ -33,6 +33,9 @@ public class GameManager : MonoBehaviour
     public float blizzardChance = 10f;
     public float normalSpawnRate = 1f;
     public float blizzardSpawnRate = 0.5f;
+    [SerializeField] private float goodTargetBoostDuration = 8f;
+    [SerializeField] private float scoreToTimeBoostDuration = 8f;
+    [SerializeField] private float blizzardBoostDuration = 8f;
     
 
 
@@ -157,11 +160,11 @@ public class GameManager : MonoBehaviour
             }
             else if (blizzardTimer > 0f)
             {
-                if (zufall < 80f)
+                if (zufall < 65f)
                 {
                     index = 0;
                 }
-                else if (zufall < 60f)
+                else if (zufall < 85f)
                 {
                     index = 1;
                 }
@@ -230,11 +233,21 @@ public class GameManager : MonoBehaviour
         boostIndicator.SetActive(true);
     }
 
+    public void ActivateGoodTargetBoostFromButton()
+    {
+        ActivateGoodTargetBoost(goodTargetBoostDuration);
+    }
+
     public void ActivateBlizzardBoost(float duration)
     {
         blizzardTimer = duration;
         blizzardIndicator.SetActive(true);
         SetSpawnRate(blizzardSpawnRate);
+    }
+
+    public void ActivateBlizzardBoostFromButton()
+    {
+        ActivateBlizzardBoost(blizzardBoostDuration);
     }
 
     public void NextRound()
@@ -256,6 +269,11 @@ public class GameManager : MonoBehaviour
         {
             timeGainIndicator.SetActive(true);
         }
+    }
+
+    public void ActivateScoreToTimeBoostFromButton()
+    {
+        ActivateScoreToTimeBoost(scoreToTimeBoostDuration);
     }
 
     private void SetSpawnRate(float repeatRate)

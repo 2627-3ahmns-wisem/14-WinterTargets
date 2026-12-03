@@ -4,13 +4,33 @@ using UnityEngine.UI;
 
 public class MainMenu : MonoBehaviour
 {
+    private const string BackgroundMusicVolumeKey = "BackgroundMusicVolume";
+
     public GameObject powerUpMenu;
     public GameObject targetMenu;
     public GameObject defaultMenu;
     public GameObject backButton;
+    public AudioSource buttonClickSound;
+    public AudioSource backgroundMusic;
+    public Slider backgroundMusicSlider;
+
+    private void Start()
+    {
+        float volume = PlayerPrefs.GetFloat(BackgroundMusicVolumeKey, backgroundMusic.volume);
+        backgroundMusic.volume = volume;
+        backgroundMusicSlider.value = volume;
+        backgroundMusicSlider.onValueChanged.AddListener(SetBackgroundMusicVolume);
+    }
+
+    public void SetBackgroundMusicVolume(float volume)
+    {
+        backgroundMusic.volume = volume;
+        PlayerPrefs.SetFloat(BackgroundMusicVolumeKey, volume);
+    }
 
     public void ShowPowerUpMenu()
     {
+        buttonClickSound.Play();
         powerUpMenu.SetActive(true);
         targetMenu.SetActive(false);
         defaultMenu.SetActive(false);
@@ -19,6 +39,7 @@ public class MainMenu : MonoBehaviour
 
     public void ShowTargetMenu()
     {
+        buttonClickSound.Play();
         powerUpMenu.SetActive(false);
         targetMenu.SetActive(true);
         defaultMenu.SetActive(false);
@@ -27,6 +48,7 @@ public class MainMenu : MonoBehaviour
 
     public void ShowDefaultMenu()
     {
+        buttonClickSound.Play();
         powerUpMenu.SetActive(false);
         targetMenu.SetActive(false);
         defaultMenu.SetActive(true);

@@ -42,6 +42,8 @@ public class GameManager : MonoBehaviour
     // die Start Methode wird einmalig vor dem ersten Frame aufgerufen, in dem das Skript aktiv ist
     private void Start( )
     {
+        highScore = PlayerPrefs.GetInt("HighScore", 0);
+
         boostTimer = 0f;
         timeGainTimer = 0f;
         blizzardTimer = 0f;
@@ -61,6 +63,8 @@ public class GameManager : MonoBehaviour
         if (score > highScore)
         {
             highScore = score;
+            PlayerPrefs.SetInt("HighScore", highScore);
+            PlayerPrefs.Save();
         }
         endScoreText.text = "Dein Score: " + score;
         highScoreText.text = "Highscore: " + highScore;
@@ -281,4 +285,6 @@ public class GameManager : MonoBehaviour
     CancelInvoke("Spawn");
     InvokeRepeating("Spawn", repeatRate, repeatRate);
     }
+
+    
 }

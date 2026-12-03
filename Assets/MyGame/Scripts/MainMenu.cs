@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
+using TMPro;
 
 public class MainMenu : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class MainMenu : MonoBehaviour
     public AudioSource buttonClickSound;
     public AudioSource backgroundMusic;
     public Slider backgroundMusicSlider;
+    public TMP_Text highScoreText;
 
     private void Start()
     {
@@ -20,6 +22,8 @@ public class MainMenu : MonoBehaviour
         backgroundMusic.volume = volume;
         backgroundMusicSlider.value = volume;
         backgroundMusicSlider.onValueChanged.AddListener(SetBackgroundMusicVolume);
+        int savedHighScore = PlayerPrefs.GetInt("HighScore", 0);
+        highScoreText.text = "Highscore: " + savedHighScore;
     }
 
     public void SetBackgroundMusicVolume(float volume)
@@ -54,5 +58,5 @@ public class MainMenu : MonoBehaviour
         defaultMenu.SetActive(true);
         backButton.SetActive(false);
     }
-
 }
+

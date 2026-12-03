@@ -4,6 +4,7 @@ using TMPro;
 
 public class GameManager : MonoBehaviour
 {
+    public static GameManager instance;
     public GameObject[] targets;
     public GameObject parentOfTargets;
     public GameObject winSprite;
@@ -18,19 +19,36 @@ public class GameManager : MonoBehaviour
     private int highScore = 0;
 
     public GameObject Background;
+    public GameObject powerUpPrefab;
+    public GameObject timePowerUpPrefab;
+    public GameObject BlizzardBoostPrefab;
+    public float powerUpSpawnChance = 20f;
+    public float boostTimer = 0f;
+    public GameObject boostIndicator;
+    public GameObject timeGainIndicator;
+    public float timePowerupSpawnChance = 50f;
+    public float timeGainTimer = 0f;
+    public GameObject blizzardIndicator;
+    public float blizzardTimer = 0f;
+    public float blizzardChance = 10f;
+    public float normalSpawnRate = 1f;
+    public float blizzardSpawnRate = 0.5f;
+    
 
 
     // die Start Methode wird einmalig vor dem ersten Frame aufgerufen, in dem das Skript aktiv ist
     private void Start( )
     {
-
+        boostTimer = 0f;
+        timeGainTimer = 0f;
+        blizzardTimer = 0f;
         
-        // InvokeRepeating ist eine Methode, die eine andere Methode (hier "Spawn") nach einer bestimmten Zeit (hier 1 Sekunde) wiederholt aufruft.
-        InvokeRepeating("Spawn",1f,1f);
+        SetSpawnRate(normalSpawnRate);
 
         Vector3 pos = Background.transform.localPosition;
         pos.x = Random.Range(-272f, 270f);
         Background.transform.localPosition = pos;
+
     }
 
     // die Update Methode wird einmal pro Frame aufgerufen, solange das Skript aktiv ist
@@ -73,6 +91,43 @@ public class GameManager : MonoBehaviour
         {
             NextRound();
         }
+
+        if (boostTimer > 0f)
+        {
+            boostTimer -= Time.deltaTime;
+
+            if (boostTimer <= 0f)
+            {
+                boostTimer = 0f;
+                boostIndicator.SetActive(false);
+            }
+        }
+        if (timeGainTimer > 0f)
+        {
+            timeGainTimer -= Time.deltaTime;
+
+            if (timeGainTimer <= 0f)
+            {
+                timeGainTimer = 0f;
+
+                if (timeGainIndicator != null)
+                {
+                    timeGainIndicator.SetActive(false);
+                }
+            }
+        }
+        if (blizzardTimer > 0f)
+        {
+            blizzardTimer -= Time.deltaTime;
+
+            if (blizzardTimer <= 0f)
+            {
+                blizzardTimer = 0f;
+                blizzardIndicator.SetActive(false);
+                SetSpawnRate(normalSpawnRate);
+            }
+
+        }
     }
 
     //Spawn a target at a random position within a specified x and y range.
@@ -87,23 +142,69 @@ public class GameManager : MonoBehaviour
         Vector2 random2DPosition = new Vector2(randomX, randomY);
 
         float zufall = Random.Range(0f, 100f);
-
         int index;
 
-        if (zufall < 60f)
-        {
-            index = 0;
-        }
-        else if (zufall < 90f)
-        {
-            index = 1;
-        }
-        else
-        {
-            index = 2;
-        }
+            if (boostTimer > 0f)
+            {
+                if (zufall < 70f)
+                {
+                    index = 0;
+                }
+                else
+                {
+                    index = 2;
+                }
+            }
+            else if (blizzardTimer > 0f)
+            {
+                if (zufall < 80f)
+                {
+                    index = 0;
+                }
+                else if (zufall < 60f)
+                {
+                    index = 1;
+                }
+                else
+                {
+                    index = 2;
+                }
+            }
+            else
+            {
+                if (zufall < 60f)
+                {
+                    index = 0;
+                }
+                else if (zufall < 90f)
+                {
+                    index = 1;
+                }
+                else
+                {
+                    index = 2;
+                }
+            }
+
         GameObject newTarget = Instantiate(targets[index], parentOfTargets.transform);
         newTarget.transform.localPosition = random2DPosition;
+
+        if (Random.Range(0f, 100f) < powerUpSpawnChance)
+        {
+            GameObject newPowerUp = Instantiate(powerUpPrefab, parentOfTargets.transform);
+            newPowerUp.transform.localPosition = random2DPosition;
+        }
+
+        if (Random.Range(0f, 100f) < timePowerupSpawnChance)
+        {
+            GameObject newTimePowerUp = Instantiate(timePowerUpPrefab, parentOfTargets.transform);
+            newTimePowerUp.transform.localPosition = random2DPosition;
+        }
+        if (Random.Range(0f, 100f) < blizzardChance)
+        {
+            GameObject newBlizzardBoost = Instantiate(BlizzardBoostPrefab, parentOfTargets.transform);
+            newBlizzardBoost.transform.localPosition = random2DPosition;
+        }
     }
 
     //is called in the class Target
@@ -114,7 +215,26 @@ public class GameManager : MonoBehaviour
         score += points;
         print(score);
 
+        if (timeGainTimer > 0f)
+        {
+            timeleft += points * 0.1f;
+        }
+
         scoreText.text = score.ToString();
+
+    }
+
+    public void ActivateGoodTargetBoost(float duration)
+    {
+        boostTimer = duration;
+        boostIndicator.SetActive(true);
+    }
+
+    public void ActivateBlizzardBoost(float duration)
+    {
+        blizzardTimer = duration;
+        blizzardIndicator.SetActive(true);
+        SetSpawnRate(blizzardSpawnRate);
     }
 
     public void NextRound()
@@ -126,5 +246,21 @@ public class GameManager : MonoBehaviour
         winSprite.SetActive(false);
         CancelInvoke("Spawn");
         InvokeRepeating("Spawn", 1f, 1f);
+    }
+
+    public void ActivateScoreToTimeBoost(float duration)
+    {
+        timeGainTimer = duration;
+        
+        if (timeGainIndicator != null)
+        {
+            timeGainIndicator.SetActive(true);
+        }
+    }
+
+    private void SetSpawnRate(float repeatRate)
+    {
+    CancelInvoke("Spawn");
+    InvokeRepeating("Spawn", repeatRate, repeatRate);
     }
 }

@@ -147,3 +147,4 @@ MonoBehaviour:
   speedY: 250
   hitSound: {fileID: 8300000, guid: 9ece8dbc46e202847ae3de51995ee70c, type: 3}
   hitParticles: {fileID: 4396988473225671444, guid: ff599bd19d325b6479b9b7f6e0a62794, type: 3}
+  timeBoostedHitSound: {fileID: 8300000, guid: 5ac8ce41b08a7394dae6c0db4d36ef92, type: 3}

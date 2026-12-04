@@ -45,5 +45,8 @@ Schwierigkeitsstufen, z.B. schnelleres Erzeugen oder kürzere Lebensdauer der Zi
 Highscore speichern
 
 
-Quellen/Urheber der Grafiken:
+# Quellen/Urheber der Grafiken & Design:
 __Leonard Laber__
+
+# Quellen/Urheber der SFX & Musik:
+__Alles copyrightfree__
